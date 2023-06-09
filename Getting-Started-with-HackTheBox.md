@@ -7,12 +7,14 @@ In this guide, I'll walk you through the process of signing up, downloading the 
 <img width="500" alt="htb_main" src="https://github.com/women4cyber/htb/assets/136072168/a343ca4d-fae2-4bd8-86d5-5f0e5cbb4ce3">  
 
 3. Fill in the required details and complete the registration process.
-4. Once registered, log in to your HackTheBox account using the credentials you provided. Do not forget to validate your email.  
+<img width="500" alt="htb_labs_singup" src="https://github.com/women4cyber/htb/assets/136072168/7eafd6ec-dd92-4846-89df-eaf67deaeed3">
+
+4. Once registered, log in to your [HackTheBoxLabs](https://app.hackthebox.com/home) account using the credentials you provided. Do not forget to validate your email.  
 
 ### Step 2: Downloading Kali Linux and Setting Up VPN
 
 1. If you haven't already, follow the previous instructions to [download and install Oracle VM VirtualBox and Kali Linux](https://github.com/women4cyber/htb/wiki/How-to-Install-Kali-Linux-using-VirtualBox).  
-2. Launch Oracle VM VirtualBox and start the Kali Linux virtual machine.
+2. Launch Oracle VM VirtualBox and start the Kali Linux virtual machine (default username "kali" and password "kali").
 3. Once Kali Linux is booted up, open the terminal.
 4. In the terminal, update the package lists by running the following command: 
 
