@@ -18,22 +18,22 @@ In this guide, I'll walk you through the process of signing up, downloading the 
 3. Once Kali Linux is booted up, open the terminal.  
 
 <img width="300" alt="terminal_button" src="https://github.com/women4cyber/htb/assets/136072168/f7ffad97-c279-447e-a005-38629d622603">  
-
+  
 > Optional: Change font size in the terminal (I work on a laptop and for me, it is difficult to read 10pt size font)  
-Terminal -> File -> Prefernces -> Appereance -> Font -> Change -> Size -> e.g. 14 -> Ok -> Ok     
+> Terminal -> File -> Prefernces -> Appereance -> Font -> Change -> Size -> e.g. 14 -> Ok -> Ok     
+> 
+> <img width="300" alt="terminal_change_fontsize1" src="https://github.com/women4cyber/htb/assets/136072168/d29d3b64-c5d2-488d-a68a-aff95bb3da69">.  
+> <img width="300" alt="terminal_change_fontsize2" src="https://github.com/women4cyber/htb/assets/136072168/343cbaa2-8e77-4155-9105-0c8379e0d7a6">
 
-<img width="300" alt="terminal_change_fontsize1" src="https://github.com/women4cyber/htb/assets/136072168/d29d3b64-c5d2-488d-a68a-aff95bb3da69">.  
-<img width="300" alt="terminal_change_fontsize2" src="https://github.com/women4cyber/htb/assets/136072168/343cbaa2-8e77-4155-9105-0c8379e0d7a6">
-
-4. Optional: In the terminal, update the package lists by running the following command:  
-
-<pre><code>sudo apt update</code></pre>
+> 4. Optional: In the terminal, update the package lists by running the following command:  
+> 
+> <pre><code>sudo apt update</code></pre>
 
 5. Check that OpenVPN is installed:  
 <pre><code>openvpn --version</code></pre>  
 <img width="500" alt="openvpn_version" src="https://github.com/women4cyber/htb/assets/136072168/9e390dfc-e367-46bd-8613-99b3d3e47410">
 
-> If you do not have OpenVPN, install it by running the command: 
+If you do not have OpenVPN, install it by running the command: 
 <pre><code>sudo apt install openvpn</code></pre>  
 
 6. Download your HackTheBox VPN configuration file from the HackTheBox website.  
@@ -53,23 +53,23 @@ _UDP is the default and works best for most people, though switching to TCP can 
 7. Place the downloaded `.ovpn` file in the `/etc/openvpn/` directory. You can use the following command to copy/move the file: 
   
 > _Note!_  
-`cp command - copy file`  
-`mv command - move file`  
+> `cp command - copy file`  
+> `mv command - move file`  
 
 <pre><code>sudo cp /path to your/vpn-config.ovpn /etc/openvpn/</code></pre> 
-> e.g.    
+e.g.    
 <pre><code>sudo cp /home/kali/Downloads/lab_women4cyber.ovpn /etc/openvpn/</code></pre>  
 
 <img width="500" alt="htb_vpn5" src="https://github.com/women4cyber/htb/assets/136072168/c931619e-77c3-4dbf-a0bb-36acb5ecdb3c">. 
 
-> Optional: You can check 'openvpn' folder to ensure that the file is in place. 
+Optional: You can check 'openvpn' folder to ensure that the file is in place. 
 
 <img width="300" alt="htb_vpn6" src="https://github.com/women4cyber/htb/assets/136072168/00e5b799-de61-420a-b268-27aa0e45eada">. 
 
 8. To connect to the HackTheBox VPN, run the command: 
 
 <pre><code>sudo openvpn /etc/openvpn/your-vpn-config.ovpn</code></pre>  
-> e.g.  
+e.g.  
 <pre><code>sudo openvpn /etc/openvpn/lab_women4cyber.ovpn</code></pre>   
 
 In the log you will see a record like: 'Initialization Sequence Completed'. 
@@ -79,17 +79,17 @@ In the log you will see a record like: 'Initialization Sequence Completed'.
 ...  
 <img width="500" alt="vpn_connect2" src="https://github.com/women4cyber/htb/assets/136072168/aface4e0-08c3-41ec-9deb-d0da53704729">
 
-> Check connection at [HackTheBox](https://app.hackthebox.com/home) webpage: 
+Check connection at [HackTheBox](https://app.hackthebox.com/home) webpage: 
 
-> If you still see 'offline':  
+If you still see 'offline':  
 
 <img width="300" alt="htb_vpn7" src="https://github.com/women4cyber/htb/assets/136072168/cf24188f-672a-4e23-86a0-ba1337a82d89">. 
  
-> Try to refresh the webpage:  
+Try to refresh the webpage:  
 
 <img width="280" alt="vpn_connect4" src="https://github.com/women4cyber/htb/assets/136072168/75b4869a-4db6-41e2-a705-341ab64e3685">  
+<br/><br/>
+<br/><br/>  
 
-
-_Congratulations! You are now connected to the HackTheBox VPN in Kali Linux. You can start exploring the challenges and sharpen your cybersecurity skills on the HackTheBox platform._
-
+_Congratulations! You can start exploring the challenges on the HackTheBox platform._  
 _Happy hacking!_
