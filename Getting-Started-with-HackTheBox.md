@@ -1,4 +1,4 @@
-In this guide, I'll walk you through the process of signing up, downloading the necessary toolsand launching the VPN in Kali Linux.  
+In this guide, I'll walk you through the process of signing up, downloading the necessary tools and launching the VPN in Kali Linux.  
 
 ### Step 1: Sign Up for HackTheBox
 
@@ -15,17 +15,51 @@ In this guide, I'll walk you through the process of signing up, downloading the 
 
 1. If you haven't already, follow the previous instructions to [download and install Oracle VM VirtualBox and Kali Linux](https://github.com/women4cyber/htb/wiki/How-to-Install-Kali-Linux-using-VirtualBox).  
 2. Launch Oracle VM VirtualBox and start the Kali Linux virtual machine (default username "kali" and password "kali").
-3. Once Kali Linux is booted up, open the terminal.
-4. In the terminal, update the package lists by running the following command: 
+3. Once Kali Linux is booted up, open the terminal.  
+
+<img width="300" alt="terminal_button" src="https://github.com/women4cyber/htb/assets/136072168/f7ffad97-c279-447e-a005-38629d622603">  
+
+> Optional: Change font size in the terminal (I work on a laptop and for me, it is difficult to read 10pt size font)  
+Terminal -> File -> Prefernces -> Appereance -> Font -> Change -> Size -> e.g. 14 -> Ok -> Ok     
+
+<img width="300" alt="terminal_change_fontsize1" src="https://github.com/women4cyber/htb/assets/136072168/d29d3b64-c5d2-488d-a68a-aff95bb3da69">.  
+<img width="300" alt="terminal_change_fontsize2" src="https://github.com/women4cyber/htb/assets/136072168/343cbaa2-8e77-4155-9105-0c8379e0d7a6">
+
+4. Optional: In the terminal, update the package lists by running the following command:  
 
 <pre><code>sudo apt update</code></pre>
 
-5. Install the OpenVPN package by running the command: 
+5. Check that OpenVPN is installed:  
+<pre><code>openvpn --version</code></pre>  
+<img width="500" alt="openvpn_version" src="https://github.com/women4cyber/htb/assets/136072168/9e390dfc-e367-46bd-8613-99b3d3e47410">
+
+> If you do not have OpenVPN, install it by running the command: 
 <pre><code>sudo apt install openvpn</code></pre>  
 
-6. Download your HackTheBox VPN configuration file from the HackTheBox website. It should have a `.ovpn` extension.
+6. Download your HackTheBox VPN configuration file from the HackTheBox website.  
+It should have a `.ovpn` extension.  
+
+<img width="500" alt="htb_vpn1" src="https://github.com/women4cyber/htb/assets/136072168/fe4dd160-36e9-4c51-aa1a-f537e4596f77">. 
+
+<img width="300" alt="htb_vpn2" src="https://github.com/women4cyber/htb/assets/136072168/b16415e6-e326-47b1-b7f4-6859ce012f38">. 
+
+<img width="300" alt="htb_vpn3" src="https://github.com/women4cyber/htb/assets/136072168/00137c5c-236b-47e6-b621-5dc527980f9c">.  
+
+_Answer from the 'hackthebox' webpage, what to choose  UDP or TCP protocol:_  
+_UDP is the default and works best for most people, though switching to TCP can help in cases where you are experiencing some client-side packet filtering or stability issues._  
+
+<img width="300" alt="htb_vpn4" src="https://github.com/women4cyber/htb/assets/136072168/9b99a112-21f0-4f64-b0f1-46bc4b19799e">
+
 7. Place the downloaded `.ovpn` file in the `/etc/openvpn/` directory. You can use the following command to copy the file: 
-<pre><code>sudo cp /path/to/your/vpn-config.ovpn /etc/openvpn/</code></pre>  
+<pre><code>sudo cp /path to your/vpn-config.ovpn /etc/openvpn/</code></pre> 
+e.g.    
+<pre><code>sudo cp /home/kali/Downloads/lab_women4cyber.ovpn /etc/openvpn/</code></pre>  
+
+<img width="500" alt="htb_vpn5" src="https://github.com/women4cyber/htb/assets/136072168/c931619e-77c3-4dbf-a0bb-36acb5ecdb3c">. 
+
+> Optional: You can check 'openvpn' folder to insure that fili in place. 
+
+<img width="300" alt="htb_vpn6" src="https://github.com/women4cyber/htb/assets/136072168/00e5b799-de61-420a-b268-27aa0e45eada">. 
 
 8. To connect to the HackTheBox VPN, run the command: 
 <pre><code>sudo openvpn /etc/openvpn/your-vpn-config.ovpn</code></pre>
