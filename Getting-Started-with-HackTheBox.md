@@ -50,22 +50,46 @@ _UDP is the default and works best for most people, though switching to TCP can 
 
 <img width="300" alt="htb_vpn4" src="https://github.com/women4cyber/htb/assets/136072168/9b99a112-21f0-4f64-b0f1-46bc4b19799e">
 
-7. Place the downloaded `.ovpn` file in the `/etc/openvpn/` directory. You can use the following command to copy the file: 
+7. Place the downloaded `.ovpn` file in the `/etc/openvpn/` directory. You can use the following command to copy/move the file: 
+  
+> _Note!_  
+`cp command - copy file`  
+`mv command - move file`  
+
 <pre><code>sudo cp /path to your/vpn-config.ovpn /etc/openvpn/</code></pre> 
-e.g.    
+> e.g.    
 <pre><code>sudo cp /home/kali/Downloads/lab_women4cyber.ovpn /etc/openvpn/</code></pre>  
 
 <img width="500" alt="htb_vpn5" src="https://github.com/women4cyber/htb/assets/136072168/c931619e-77c3-4dbf-a0bb-36acb5ecdb3c">. 
 
-> Optional: You can check 'openvpn' folder to insure that fili in place. 
+> Optional: You can check 'openvpn' folder to ensure that the file is in place. 
 
 <img width="300" alt="htb_vpn6" src="https://github.com/women4cyber/htb/assets/136072168/00e5b799-de61-420a-b268-27aa0e45eada">. 
 
 8. To connect to the HackTheBox VPN, run the command: 
-<pre><code>sudo openvpn /etc/openvpn/your-vpn-config.ovpn</code></pre>
 
-9. Enter your HackTheBox username and password when prompted.
+<pre><code>sudo openvpn /etc/openvpn/your-vpn-config.ovpn</code></pre>  
+> e.g.  
+<pre><code>sudo openvpn /etc/openvpn/lab_women4cyber.ovpn</code></pre>   
 
-Congratulations! You are now connected to the HackTheBox VPN in Kali Linux. You can start exploring the challenges and sharpen your cybersecurity skills on the HackTheBox platform.
+In the log you will see a record like: 'Initialization Sequence Completed'. 
+
+<img width="500" alt="vpn_connect1" src="https://github.com/women4cyber/htb/assets/136072168/9785bd30-5a54-4368-b79a-3efcbe582e1b"> 
+ 
+...  
+<img width="500" alt="vpn_connect2" src="https://github.com/women4cyber/htb/assets/136072168/aface4e0-08c3-41ec-9deb-d0da53704729">
+
+> Check connection at [HackTheBox](https://app.hackthebox.com/home) webpage: 
+
+> If you still see 'offline':  
+
+<img width="300" alt="htb_vpn7" src="https://github.com/women4cyber/htb/assets/136072168/cf24188f-672a-4e23-86a0-ba1337a82d89">. 
+ 
+> Try to refresh the webpage:  
+
+<img width="280" alt="vpn_connect4" src="https://github.com/women4cyber/htb/assets/136072168/75b4869a-4db6-41e2-a705-341ab64e3685">  
+
+
+_Congratulations! You are now connected to the HackTheBox VPN in Kali Linux. You can start exploring the challenges and sharpen your cybersecurity skills on the HackTheBox platform._
 
 _Happy hacking!_
