@@ -285,5 +285,11 @@ If the script is present on your system, the command will display the path to th
 
 2. 
 
-https://github.com/carlospolop/PEASS-ng/releases/latest/download/linpeas.sh
+[linpeas.sh](https://github.com/carlospolop/PEASS-ng/releases/latest/download/linpeas.sh)
 
+## Articles: How to hack PC Machine:
+
+[HTB_PC](https://qing3feng.github.io/2023/05/29/HTB%20PC/) _I read with 'Chrome translate page'_  
+[[HTB] PC](https://velog.io/@jjs9366/HTB-PC)  
+[PC](https://htb.linuxsec.org/machine-writeups/pc)  
+[HackTheBox Writeup — PC](https://dickytrianza.medium.com/hackthebox-writeup-pc-b787db46f82b). 
