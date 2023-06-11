@@ -1,5 +1,11 @@
 Hacking Instructions for Beginners. 
 
+_While writing this guide, I considered the questions my mom would ask if she were to follow the steps. "Which version should I download?",  "What does that command mean?", "But what if it has that parameter?", "It (terminal) is asking me something, should I type 'y' or 'n'?", "How do I know if it's a flag?" and so on._  
+
+_This guide is designed to understand the technical aspects of the challenge and guide you through the steps to solve it._  
+
+_However, it's important to remember that hacking is not just about following commands. It's about developing your logical thinking and hacking skills. So while this guide provides a foundation, don't forget to explore additional resources and articles that delve into problem-solving techniques._  
+
 ## Prerequisites
 
 [Install Oracle VM VirtualBox and Kali Linux virtual machine](https://github.com/women4cyber/htb/wiki/How-to-Install-Kali-Linux-using-VirtualBox)  
@@ -189,9 +195,58 @@ _I have to create twice the same user to log in successfully, I do not know the 
 
 
 <pre><code></code></pre> 
+<pre><code></code></pre> 
+
+## Step X: Prepare file for sql injection
+
+## Step X: Sql injection
+
+sqlmap -r payload.req --dump
+
+<img width="500" alt="sqlmap1" src="https://github.com/women4cyber/htb/assets/136072168/1a997948-63b4-4a9c-a637-c96ec6c82093">.  
+<img width="500" alt="sqlmap2" src="https://github.com/women4cyber/htb/assets/136072168/7d31db32-82ab-4d19-b4fa-5b514e8ea9a7">.  
+<img width="500" alt="sqlmap3" src="https://github.com/women4cyber/htb/assets/136072168/eb0bfa50-048a-43ae-83d7-5f121791cfcf">.  
+<img width="500" alt="sglmap4" src="https://github.com/women4cyber/htb/assets/136072168/8928586a-e22a-4ffc-add0-dc5382e185e5">. 
 
 
-## Submit 'User Own' Flag  
+
+
+
+
+## Step X: Login as a user and find the user flag
+
+1. Open a terminal and execute the following command to log in as the user `sau` via SSH using the password from the previous step '**HereIsYourPassWord1431**':  
+
+<pre><code>ssh sau@htb-pc</code></pre>  
+
+<img width="300" alt="login_sau" src="https://github.com/women4cyber/htb/assets/136072168/7c1eaf19-7e6a-4e88-973d-5d0d910628bb">  
+
+If you are logging in for the first time, you may see a message asking you to confirm the authenticity of the host. The message will display the host's fingerprint and ask if you want to continue connecting. Type `yes` to proceed.  
+> e.g.
+> The authenticity of host 'htb-pc (10.10.11.214)' can't be established.  
+> EDXXX key fingerprint is xxx.  
+> This key is not known by any other names  
+> Are you sure you want to continue connecting (yes/no/[fingerprint])?
+
+2. Once logged in, you can check the files in the user's directory by running the following command:
+
+<pre><code>ls /home/sau</code></pre>. 
+<img width="300" alt="get_user_txt" src="https://github.com/women4cyber/htb/assets/136072168/28a5c14a-7382-448b-84fe-e4c87c5a7cb8"> 
+
+Look for the user flag file, it can be `.txt` format.  
+
+3. To view the contents of the user.txt file and retrieve the user flag, use the cat command:
+
+<pre><code>cat /home/sau/user.txt</code></pre> 
+
+<img width="300" alt="terminal_get_user_flag_hash" src="https://github.com/women4cyber/htb/assets/136072168/a8cdbb65-bb0e-46b2-90a9-a3ab2a3b1b2f">. 
+
+> **Note:**  
+> * `cat`: is used to concatenate and display the contents of files. The name 'cat' stands for 'concatenate'  
+ 
+_You successfully retrieved the user flag_
+
+## Step X: Submit 'User Own' Flag  
 
 1. Copy the flag hash from your terminal. The flag hash will look something like this: 04d2f13d1b2a5624c9f945b4c4979c0a. This hash represents your achievement in obtaining user-level access on the machine.  
 
@@ -204,8 +259,8 @@ On the PC machine page, locate the section for submitting flags (press 'Submit F
 Rate the difficulty of the machine based on your experience.  
 Once you have entered the flag hash and rated the difficulty, click on the 'Submit Flag' button to submit your achievement.  
 
-<img width="300" alt="submit_user_glag" src="https://github.com/women4cyber/htb/assets/136072168/45dd8f07-5100-4668-8c60-457f5dadc745">. 
-
+<img width="300" alt="submit_user_glag" src="https://github.com/women4cyber/htb/assets/136072168/45dd8f07-5100-4668-8c60-457f5dadc745">.  
+ 
 <img width="500" alt="check_user_flag" src="https://github.com/women4cyber/htb/assets/136072168/cedf5716-b66e-4cda-aeff-89a7038c73f2">. 
 
 _'User Own' flag confirms that you have completed the user-level objectives and obtained access to the machine as a regular user._  
