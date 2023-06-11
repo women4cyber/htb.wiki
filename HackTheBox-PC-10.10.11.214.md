@@ -263,5 +263,27 @@ Once you have entered the flag hash and rated the difficulty, click on the 'Subm
  
 <img width="500" alt="check_user_flag" src="https://github.com/women4cyber/htb/assets/136072168/cedf5716-b66e-4cda-aeff-89a7038c73f2">. 
 
+
 _'User Own' flag confirms that you have completed the user-level objectives and obtained access to the machine as a regular user._  
+
+
+## Step X: Using linpeas.sh
+
+1. Check if you have the linpeas.sh script on your system. You can use the following command:  
+
+<pre><code>sudo find / -name linpeas.sh 2>/dev/null</code></pre>  
+
+<img width="300" alt="find_linpeas" src="https://github.com/women4cyber/htb/assets/136072168/242a460e-d039-4eaa-8ef6-7af4be3bcaaa">  
+
+If the script is present on your system, the command will display the path to the linpeas.sh file.
+
+> **Note:**  
+> * `find`: is used to search for files or directories  
+> * `/`: specifies the starting point of the search, which is the root directory  
+> * `.sh`: format refers to shell scripts, indicating that they are written in a shell scripting language
+> * `2>/dev/null`: is used to suppress error messages to the special file /dev/null, effectively discarding them and suppressing their display in the terminal.  
+
+2. 
+
+https://github.com/carlospolop/PEASS-ng/releases/latest/download/linpeas.sh
 
