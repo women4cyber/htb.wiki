@@ -283,9 +283,45 @@ If the script is present on your system, the command will display the path to th
 > * `.sh`: format refers to shell scripts, indicating that they are written in a shell scripting language
 > * `2>/dev/null`: is used to suppress error messages to the special file /dev/null, effectively discarding them and suppressing their display in the terminal.  
 
-2. 
+2. Download the linpeas.sh script from the following link: [linpeas.sh](https://github.com/carlospolop/PEASS-ng/releases/latest/download/linpeas.sh).  
 
-[linpeas.sh](https://github.com/carlospolop/PEASS-ng/releases/latest/download/linpeas.sh)
+3. Open your terminal and navigate to the directory where the script was downloaded. e.g.:  
+
+<pre>cd /home/kali/Downloads<code></code></pre>  
+
+4. Verify that the `linpeas.sh` file is present in the directory by listing the files:  
+
+<pre><code>ls</code></pre>  
+
+5. Move the `linpeas.sh` script to the `/usr/local/bin/` directory using the following command:  
+
+<pre><code>sudo mv linpeas.sh /usr/local/bin/</code></pre>  
+
+6. Change the permissions of the linpeas.sh script to make it executable by running:  
+
+<pre><code>sudo chmod +x /usr/local/bin/linpeas.sh</code></pre>. 
+
+<img width="300" alt="terminal_install_linpeas" src="https://github.com/women4cyber/htb/assets/136072168/e56dd8c1-6437-4426-b993-ef346a3efaff">  
+
+## Step X: Submit 'System Own' Flag   
+
+_Steps the same as for Submit 'User Own' Flag_
+
+1. Copy the flag hash from your terminal. This flag hash represents your achievement in obtaining system-level access on the machine. It will look something like this: bd521b06ffb88aa3d7da1b5c131f0740 
+
+2. Open the [HackTheBox PC machine](https://app.hackthebox.com/machines/PC) website. Navigate to the PC machine page.
+Locate the section for submitting flags. This is labeled as 'Submit Flag'.  
+
+<img width="500" alt="htb_check_system" src="https://github.com/women4cyber/htb/assets/136072168/39898a82-64b7-457e-9369-7a12494dc153">. 
+
+3. In the submission form, enter the flag hash that you copied from the terminal into the input field.  
+Rate the difficulty of the machine based on your experience. Click on the 'Submit Flag' button to submit your achievement.  
+
+<img width="300" alt="submit_system_flag" src="https://github.com/women4cyber/htb/assets/136072168/0482996c-77b4-48c3-929f-0d82379ec482">. 
+  
+<img width="300" alt="check_system_flag" src="https://github.com/women4cyber/htb/assets/136072168/050e2135-c43a-4349-8da7-e70fac1c24d2">  
+
+_The successful submission of the 'System Own' flag confirms that you have completed the system-level objectives and obtained access to the machine with elevated privileges._ 
 
 ## Articles: How to hack PC Machine:
 
