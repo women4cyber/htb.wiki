@@ -182,38 +182,20 @@ shell
 If everything is installed correctly, you should see the version information for grpcui and grpcurl without any error messages.  
 Now you can proceed with using these tools for interacting with gRPC services.  
 
-## Step 6: Using grpcui
-
-
-
-## Step 7: Using grpcurl
-
-_The name and password can be used random, I will use the name: cyber and the password cyber_
+_For creating user the name and password can be used random, I use the name: cyber and the password cyber_
 
 _I have to create twice the same user to log in successfully, I do not know the root cause of this issue. So if you cannot log in or log in with `-v` parameter, recreate the user with the same name and password._
 
+## Step 6: Sql injection
 
-
-<pre><code></code></pre> 
-<pre><code></code></pre> 
-
-## Step X: Prepare file for sql injection
-
-## Step X: Sql injection
-
-sqlmap -r payload.req --dump
+<pre><code>sqlmap -r payload.req --dump</code></pre>
 
 <img width="500" alt="sqlmap1" src="https://github.com/women4cyber/htb/assets/136072168/1a997948-63b4-4a9c-a637-c96ec6c82093">.  
 <img width="500" alt="sqlmap2" src="https://github.com/women4cyber/htb/assets/136072168/7d31db32-82ab-4d19-b4fa-5b514e8ea9a7">.  
 <img width="500" alt="sqlmap3" src="https://github.com/women4cyber/htb/assets/136072168/eb0bfa50-048a-43ae-83d7-5f121791cfcf">.  
 <img width="500" alt="sglmap4" src="https://github.com/women4cyber/htb/assets/136072168/8928586a-e22a-4ffc-add0-dc5382e185e5">. 
 
-
-
-
-
-
-## Step X: Login as a user and find the user flag
+## Step 7: Login as a user and find the user flag
 
 1. Open a terminal and execute the following command to log in as the user `sau` via SSH using the password from the previous step '**HereIsYourPassWord1431**':  
 
@@ -246,7 +228,7 @@ Look for the user flag file, it can be `.txt` format.
  
 _You successfully retrieved the user flag_
 
-## Step X: Submit 'User Own' Flag  
+## Step 8: Submit 'User Own' Flag  
 
 1. Copy the flag hash from your terminal. The flag hash will look something like this: 04d2f13d1b2a5624c9f945b4c4979c0a. This hash represents your achievement in obtaining user-level access on the machine.  
 
@@ -266,8 +248,7 @@ Once you have entered the flag hash and rated the difficulty, click on the 'Subm
 
 _'User Own' flag confirms that you have completed the user-level objectives and obtained access to the machine as a regular user._  
 
-
-## Step X: Using linpeas.sh
+## Step 9: Using linpeas.sh
 
 1. Check if you have the linpeas.sh script on your system. You can use the following command:  
 
@@ -301,9 +282,62 @@ If the script is present on your system, the command will display the path to th
 
 <pre><code>sudo chmod +x /usr/local/bin/linpeas.sh</code></pre>. 
 
-<img width="300" alt="terminal_install_linpeas" src="https://github.com/women4cyber/htb/assets/136072168/e56dd8c1-6437-4426-b993-ef346a3efaff">  
+<img width="300" alt="terminal_install_linpeas" src="https://github.com/women4cyber/htb/assets/136072168/e56dd8c1-6437-4426-b993-ef346a3efaff">.  
 
-## Step X: Submit 'System Own' Flag   
+## Step 10: Escalate rights
+
+1. Check the active network connections and listening ports on the system. This command helps us identify which network connections are currently active and which ports are being used.  
+
+<pre><code>netstat -ntlp</code></pre>. 
+
+> **Note:**  
+> * `netstat`: is a command-line tool used to display network statistics, including active network connections and listening ports. 
+> * `-ntlp`: are options used to specify the display format and filter the output. `-n` disables hostname resolution, `-t` limits the output to TCP connections, and `-lp` shows listening processes with their associated PIDs/program names
+  
+Step 2: Search for **setuid** (set user identity) files, find files with special permissions that allow them to be executed with higher privileges:
+
+<pre><code>find / -perm -u=s -type f 2>/dev/null</code></pre>
+
+> **Note:**  
+> * `-perm -u=s`: specifies the permissions to match. `-u=s` filters files with the setuid (suid) permission. 
+> *  `-type f`: filters only regular files (excluding directories).  
+
+3. Viewing the Contents of a File
+To display the contents of a file named "root.txt":
+
+<pre><code>cat root.txt</code></pre>
+Reason: This command allows us to read the content stored within the file and view its information.
+
+4. Gaining Root Privileges
+To switch to the root user and gain administrative privileges:
+
+<pre><code>usr/bin/bash -p</code></pre>
+Reason: This command starts a new shell session with root privileges, enabling us to perform administrative tasks.
+
+5. Check the Current User to confirm that you have successfully switched to the root user
+
+<pre><code>whoami</code></pre>
+
+> **Note:**  
+> * `whoami`: is used to print the effective username of the current user.  
+
+6. Navigating to the root user's home directory, where important system files and configurations can be found.
+
+<pre><code>cd /root</code></pre>  
+
+View the files and directories located in the root user's home directory:
+
+<pre><code>ls</code></pre>  
+
+8. View the Contents of the "root.txt" file and retrieve the user flag
+
+<pre><code>cat root.txt</code></pre>. 
+
+<img width="500" alt="root_rights1" src="https://github.com/women4cyber/htb/assets/136072168/894295ca-9490-4d9d-9262-519e6af440e2">.  
+<img width="500" alt="root_rights2" src="https://github.com/women4cyber/htb/assets/136072168/de480eee-90ba-4ba2-8df3-e1b8b1fae523">.  
+<img width="500" alt="root_rights3" src="https://github.com/women4cyber/htb/assets/136072168/4b96211e-17af-4830-aa5c-1f683fe9bfe7">  
+
+## Step 11: Submit 'System Own' Flag   
 
 _Steps the same as for Submit 'User Own' Flag_
 
