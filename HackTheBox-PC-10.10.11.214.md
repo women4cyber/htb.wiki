@@ -182,6 +182,21 @@ shell
 If everything is installed correctly, you should see the version information for grpcui and grpcurl without any error messages.  
 Now you can proceed with using these tools for interacting with gRPC services.  
 
+7. Log in via grpcui. 
+
+<pre><code>grpcui -plaintext htb-pc:50051</code></pre>  
+
+<img width="300" alt="grpcui_launc" src="https://github.com/women4cyber/htb/assets/136072168/b3119494-f92c-4d45-8345-d8ab4342f8c7">. 
+
+<img width="500" alt="grpcui_login" src="https://github.com/women4cyber/htb/assets/136072168/9b40adee-2eae-4fcb-97f3-cb25e0f0788c">
+
+
+
+
+
+
+
+
 _For creating user the name and password can be used random, I use the name: cyber and the password cyber_
 
 _I have to create twice the same user to log in successfully, I do not know the root cause of this issue. So if you cannot log in or log in with `-v` parameter, recreate the user with the same name and password._
